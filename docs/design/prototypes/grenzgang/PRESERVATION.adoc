@@ -1,0 +1,17 @@
+= GRENZGANG — preserved prototype
+
+GRENZGANG — IDApTIK · Spielstrand 03 (Test Drive III) is a separate
+three-lane driving strand prototype, preserved in Universal Modding Studio
+for the moment at Jonathan's direction (15/12/2026), so it is not lost
+again. It is a core design reference, not an implemented UMS feature.
+
+Source: `idaptik-game-strand-design.zip` recovered from Google Drive.
+SHA-256: `d7b2b6e1fb32b251e3cf331d00f02b135bb937fe67ce60666b05b165cc98fd53`
+
+Contents preserved here: React/Vite source (`src/App.tsx`,
+`src/components/RoadCanvas.tsx`, `src/components/Dossier.tsx`,
+`src/data/world.ts`), Neue Deutsche Welle pacing, three-lane road canvas.
+Binary images and package-lock are not included in this snapshot; the
+Drive zip remains the complete original.
+
+Update this document together with any change to the prototype.
