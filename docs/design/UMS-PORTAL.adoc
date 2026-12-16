@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// SPDX-FileCopyrightText: 2025-2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= The UMS Portal: core design reference
+:toc: macro
+
+toc::[]
+
+[IMPORTANT]
+====
+`docs/design/ums-portal.html` is a *core* part of Universal Modding
+Studio. It is the interface mock-up that fixes what the studio is
+supposed to look and feel like. Do not delete it, rename it, or treat
+it as a stray prototype. If you change the studio interface, update
+this document and `crates/ums-portal-model` in the same change.
+====
+
+== What it is
+
+A single-file HTML interface mock-up (about a thousand lines):
+topbar, lens bar, workspace tree, canvas showing a building as floors
+of rooms, inspector panel, and bottom dock. It shows profile
+switching, lenses over the same authored world, selection in the tree
+and canvas, and inspection of the selected thing.
+
+== What it is not
+
+Design reference only. As the file itself states, it is not a claim
+that the interactive studio frontend or its displayed integrations
+have been implemented. The implemented local workbench is
+`apps/studio`; the target is `docs/STUDIO-INTERFACE.adoc`.
+
+== Machine-readable representation
+
+`crates/ums-portal-model` models the portal structure in Rust:
+`Portal { topbar, lenses, tree, canvas, inspector, dock }`, canvas
+buildings as floors of rooms, and selection invariants (a selected
+room must exist; a building has at least one floor; every floor has
+at least one room). Contracts are written for Creusot/Pearlite under
+the crate's `creusot` feature; default builds run the same invariants
+as ordinary tests. UMS had no Creusot usage before this crate, so
+wiring `cargo creusot` into CI is a follow-up, not a claim made here.
+
+== Why it must not be forgotten
+
+Prototypes that live only as HTML get lost. This document, the README
+link, and the Rust model exist so the portal's relevance is clear and
+obvious from the repository alone, and so interface work has a named
+reference to conform to or deliberately supersede.
