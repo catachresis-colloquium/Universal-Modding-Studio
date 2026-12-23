@@ -40,9 +40,10 @@ The first local authoring workbench lives in link:apps/studio/README.adoc[apps/s
 It uses Vue 3, Vite and Bun to inspect the real profile descriptors, edit
 session-local JSON drafts and invoke the existing Rust profile CLIs. IDApTIK
 compilation requires the external game-owned contract checkout via
-`IDAPTIK_ROOT`; Slavia remains a validation-only fixture. Marid is not a
-runtime dependency. Graphical scene authoring and live preview are still future
-work; see link:docs/STUDIO-INTERFACE.adoc[the studio target].
+`IDAPTIK_ROOT`. The workbench validates the Slavia design fixture. For the
+bee tree, use the link:profiles/slavia/v1/README.adoc[Slavia profile CLI].
+Marid is optional. Graphical scene authoring and live preview remain future
+work. See link:docs/STUDIO-INTERFACE.adoc[the studio target].
 
 == What can you mod?
 
@@ -84,8 +85,9 @@ This project uses `just` as its command runner. Key recipes:
 * `just test-all` — Run all gates (DLC check, Zig FFI integration).
 * `just roundtrip-idaptik` — Compile the UMS source, load the exact artifact in
   IDApTIK, execute, snapshot, restore and compare replay.
-* `just slavia-profile-check` — Validate the bounded Zone A / Border Path
-  profile without claiming a Slavia runtime loader.
+* `just slavia-profile-check` — Validate the Zone A / Border Path fixture.
+* `just roundtrip-slavia-hive` — Compile seven bee-tree encounters, run them
+  in Slavia and check the evidence available to each observer in Enaction.
 * `just architecture-check` — Enforce dependency direction and profile
   isolation across the sibling repositories.
 
@@ -100,7 +102,9 @@ the recipient's nature, bridge and shrine interactions, environmental
 receptivity, place memory, moral marking, Rift effects and heroine-absence
 costs in one Border Path fixture. It is validated through a generic profile
 protocol, and an isolation test prevents that vocabulary leaking into UMS
-Core. Runtime consumption is future work.
+Core. The link:profiles/slavia/v1/README.adoc[bee-tree compiler] produces
+`slavia-hive/1` inputs for one executable encounter. Slavia owns the game
+contract and loader. The rest of the zone remains a design fixture.
 
 See `docs/architecture/CROSS-PROJECT-CONTRACTS.adoc` for the dependency graph,
 ownership table and shared-primitive mapping.

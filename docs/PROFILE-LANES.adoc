@@ -20,10 +20,10 @@ forks.
 | Fast. Breaking experiments require an explicit profile or contract version.
 
 | Chronicles of Slavia
-| The bounded Zone A profile used to challenge IDApTIK-shaped abstractions.
-| `just slavia-profile-check`, vocabulary isolation and comparison with the
-  authoritative Slavia repository.
-| Exploratory. No runtime integration is claimed.
+| The Zone A design fixture and an executable bee-tree encounter.
+| `just slavia-profile-check`, vocabulary isolation and
+  `just roundtrip-slavia-hive` against Slavia and Enaction.
+| Exploratory. The runtime contract covers one scene.
 
 | Shared UMS
 | Profile protocol, host-neutral orchestration, deterministic packaging,

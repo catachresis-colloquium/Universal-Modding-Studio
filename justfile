@@ -214,6 +214,10 @@ slavia-profile-check:
       --profile profiles/slavia/v1/profile.json \
       --fixture profiles/slavia/v1/fixtures/zone-a-border-path.json
 
+# Execute the Slavia bee-tree authoring, replay and observer checks.
+roundtrip-slavia-hive:
+    bash profiles/slavia/v1/roundtrip-hive.sh
+
 # Enforce the four-repository dependency direction and profile isolation.
 architecture-check:
     bash scripts/check-architecture-boundaries.sh

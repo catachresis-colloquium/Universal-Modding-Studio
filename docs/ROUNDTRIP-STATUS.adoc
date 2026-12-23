@@ -3,7 +3,7 @@
 
 = Round-trip status
 
-Last assessed: 2026-11-15 (second pass). Source commit: `8901ef1` (UMS `main`).
+IDApTIK record from 2026-11-15 at `8901ef1`. Slavia local replay checked 2026-12-23.
 
 [NOTE]
 .2026-11-15: the IDApTIK round trip runs again, locally and in CI
@@ -92,17 +92,44 @@ Verified to fail, not merely to pass: dropping a taxonomy term, retiming a
 command, and running against a game too old to export `accepted` each break the
 gate.
 
-== Slavia: validated, no loader
+== Slavia bee tree (one headless encounter)
 
-`just slavia-profile-check` validates `profiles/slavia/v1/profile.json` and its
-Border Path fixture through the generic declarative profile protocol, and an
-isolation test prevents Slavia vocabulary reaching UMS core. There is no Slavia
-compiler, loader or runtime adapter, and none is claimed. Slavia's own
-repository agrees.
+Use sibling checkouts of `Universal-Modding-Studio`, `Chronicles-of-Slavia`
+and `Enaction-Engine`. Use Bash, Cargo with a recent stable Rust toolchain,
+`just`, `jq`, `cmp` and `diff`. From this checkout run
+
+[source,sh]
+----
+just slavia-profile-check
+just roundtrip-slavia-hive
+# Optional independent first-difference report, requires Elixir
+CHECK_ELIXIR=1 just roundtrip-slavia-hive
+----
+
+The first command checks the declarative Border Path fixture. The second
+builds three binaries. The Slavia profile reads the game's versioned manifest
+and compiles positions, facing, response and testimony from seven sources.
+The game executes each package and uses Enaction's belief store. Each of two
+runs must give identical package bytes, observations and replay data.
+Three cases are compared to the 12 committed observations from a browser
+encounter, including checking the journal and restoring a save. The private
+game file is unnecessary. The game's `tools/hive-reference` describes how to
+capture new observations separately.
+
+Two controlled pairs change whether the bees follow. Without a report,
+Donna within earshot must have identical evidence and beliefs. At close
+range she must track the change, as Anya must in both pairs. Enaction checks
+the exact observer path, supporting causes and rebuilt answers. The harness
+also demands refusal of an identical pair, an exposed witness labelled as
+unaware, a forged conclusion and an out-of-bounds source.
+
+This checks one authored encounter against observable behaviour. It does
+not load packages into the Christmas HTML, check a complete adventure or
+prove noninterference for arbitrary scenes.
 
 == What is still not proved
 
-* Slavia has no loader round trip of any kind.
+* Slavia browser capture is separate from the native round trip. Neither is a full-game parity guarantee.
 * The Enaction preview (ADR-0019) ran against the real runner and validator
   by hand on 2026-11-15 (`tests/real_chain.rs`, 8 of 8 passed at `8901ef1`), but it is not
   in CI. It is not a substitute for a loader round trip.
@@ -113,6 +140,6 @@ repository agrees.
 
 . **Keep the CI gate green.** It was observed green on 2026-11-15 (Rust CI
   run `43703053968`).
-. Extend the comparison to Slavia when it grows a loader.
+. Run the Slavia gate in CI with pinned companion revisions.
 . Consider comparing scenario *semantics* (not bytes) if the compiler ever
   starts synthesising scenario content rather than copying the game fixture.

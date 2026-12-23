@@ -14,6 +14,10 @@
 mod cytoville;
 pub use cytoville::compile as compile_cytoville;
 
+#[path = "../../../profiles/slavia/v1/compiler.rs"]
+mod slavia;
+pub use slavia::compile as compile_slavia;
+
 /// IDApTIK's two-storey building generator: profile-owned code, hosted here
 /// as the package compiler's generate step.
 #[path = "../../../profiles/idaptik/v1/generator/building.rs"]

@@ -4,7 +4,7 @@
 = Chronicles of Slavia profile
 
 This deliberately bounded second profile tests whether the UMS profile
-contract travels beyond IDApTIK. It covers only the first-zone design.
+contract travels beyond IDApTIK. It describes the first zone and can compile one scene.
 
 Anya expresses quickening: movement, courage, excitement and stirring. Donna
 expresses settling: care, structure, calm and holding. These are presences and
@@ -14,10 +14,58 @@ own nature. Places can remember. Medicine, folklore and moral choice are
 world dimensions. The Rift may corrupt, invert or sever natural response.
 Bridge stabilisation is the first cooperation metaphor.
 
-The profile currently provides reflective vocabulary, component, constraint,
-verb, lens and inspector declarations plus a minimal Zone A: Border Path
-fixture using the design's grove birds and stream bridge. The source was
-checked against the separate `metadatastician/chronicles-of-slavia`
-repository; that repository remains authoritative. There is no loader,
-compiler or runtime adapter here, so runtime integration is explicitly future
-work.
+== Two checks with different scopes
+
+`just slavia-profile-check` validates the Border Path design fixture against
+the vocabulary and required semantics in `profile.json`. The grove birds and
+stream bridge remain design examples. The executable package compiler covers
+only the bee tree. It shares the profile identity and source version with
+the design fixture. Edit `descriptor.ncl` and run `just gen` to change its SDK
+registration.
+
+== Author a bee encounter
+
+Copy `fixtures/hive/earshot.ums.json`. Measure both positions in whole scene
+units from 0 through 5200. Anya greets the bees at `anya.x`. Donna stands at
+`donna.x`, facing `left` or `right`. The bees buzz either way. `follows` selects
+whether they follow. `tell` lets Anya tell Donna afterwards. Both switches
+are required booleans.
+
+From the studio root, set `SLAVIA_ROOT` to the game checkout and run
+
+[source,shell]
+----
+cargo run --locked -p ums-profile-sdk --bin ums-profile -- compile \
+  --profile chronicles-of-slavia \
+  --source profiles/slavia/v1/fixtures/hive/earshot.ums.json \
+  --game-root "$SLAVIA_ROOT" --output /tmp/earshot.json
+----
+
+The compiler checks the game's `contracts/slavia/v1/manifest.json` and
+emits a `slavia-hive/1` package with two positions, a facing sign and the
+two switches. The game and engine decide what each girl can perceive,
+remember and share. A source cannot supply a conclusion about either girl.
+There is no full-zone compiler or studio simulation adapter.
+
+== Compare encounters
+
+In all seven examples Anya stands at 2100 and Donna faces right.
+
+[cols="2,1,1,1", options="header"]
+|===
+|Case |Donna x |Follows |Tell
+|distant |1450 |yes |yes
+|earshot |1720 |yes |yes
+|nearby |2035 |yes |yes
+|earshot-yes |1720 |yes |no
+|earshot-no |1720 |no |no
+|nearby-yes |2035 |yes |no
+|nearby-no |2035 |no |no
+|===
+
+Compare the two earshot runs with no telling. Can Donna distinguish
+following from buzzing alone? Repeat with the nearby pair. Each pair changes
+a single fact while holding Donna's position, orientation and Anya's silence
+constant. Run `cargo test --locked -p ums-profiles -p ums-profile-sdk slavia`
+to check the compiler, registration and profile isolation in this repository.
+Use `just roundtrip-slavia-hive` for the cross-repository check.

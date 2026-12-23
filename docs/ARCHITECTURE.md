@@ -36,7 +36,7 @@ ums-profile-sdk  <--- sole public profile surface
         |
         +---- profiles/slavia/v1
                    |
-                   +---- future Slavia package/runtime contracts
+                   +---- Slavia bee-tree package and game-owned loader (slavia-hive/1)
 
 optional preview adapter: UMS model -> profile translation -> Enaction contract
 released runtime: compiled game package -> game loader/runtime
@@ -79,9 +79,11 @@ All lanes live in this repository and share one history:
 - **IDApTIK proving lane:** profile vocabulary, compiler behavior, fixtures and
   the executable game round trip. It may change quickly while its versioned
   package contract remains explicit.
-- **Slavia abstraction lane:** a bounded second profile that either validates
-  a host-neutral seam or demonstrates that an IDApTIK concept must remain in
-  its profile.
+- **Slavia abstraction lane:** the Border Path fixture checks vocabulary
+  isolation. The bee-tree compiler uses the same SDK dispatch as IDApTIK
+  and validates a source against Slavia's own manifest. The game runs the
+  encounter and Enaction handles the evidence for each observer. See
+  [the seven cases](../profiles/slavia/v1/README.adoc).
 - **Shared UMS lane:** the profile SDK, host-neutral orchestration and package
   protocol. Promotion here requires executable evidence from at least two real
   profiles, or a foundational concern that is game-independent by definition

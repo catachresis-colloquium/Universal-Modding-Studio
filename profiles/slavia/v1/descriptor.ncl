@@ -8,7 +8,7 @@
   targetGame = {
     id = "chronicles-of-slavia",
     name = "Chronicles of Slavia",
-    compatibleVersions = ["first-zone-design"],
+    compatibleVersions = ["first-zone-design", "slavia-hive/1"],
   },
   vocabularies = {
     "heroine-influences" = ["Quickening", "Settling"],
@@ -121,6 +121,7 @@
     "narrative.folklore",
     "narrative.moral-choice",
     "missions.zone-a",
+    "scenes.bee-tree",
   ],
   generators = [],
   importers = [],
@@ -132,12 +133,16 @@
     { id = "slavia.receptivity-lens", label = "Environmental receptivity", applies_to = ["world.mythic-landscape-zone", "world.living-entity"] },
   ],
   simulationAdapter = null,
-  packageCompiler = null,
-  runtimeContract = null,
+  packageCompiler = { id = "slavia-hive-compiler", version = "1" },
+  runtimeContract = { id = "slavia-hive", version = "1" },
   migrations = [],
-  tests = [{ id = "zone-a-profile-fixture", version = "1" }],
+  tests = [
+    { id = "zone-a-profile-fixture", version = "1" },
+    { id = "hive-package", version = "1" },
+  ],
   guarantees = [
     { id = "profile-isolation", level = "tested", evidence = "crates/ums-profile-sdk/tests/profiles.rs" },
-    { id = "runtime-integration", level = "aspirational", evidence = "profiles/chronicles-of-slavia/README.adoc" },
+    { id = "hive-package", level = "tested", evidence = "profiles/slavia/v1/compiler.rs" },
+    { id = "zone-runtime-integration", level = "aspirational", evidence = "profiles/slavia/v1/README.adoc" },
   ],
 }

@@ -1,0 +1,9 @@
+{
+  "format": "ums-slavia-hive/1",
+  "profile": { "id": "chronicles-of-slavia", "version": "1.0.0" },
+  "scene": "bee-tree",
+  "anya": { "x": 2100 },
+  "donna": { "x": 2035, "facing": "right" },
+  "follows": true,
+  "tell": false
+}

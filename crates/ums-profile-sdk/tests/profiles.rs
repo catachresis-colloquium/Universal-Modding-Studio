@@ -99,13 +99,19 @@ fn idaptik_package_compiler_is_resolved_and_executed_through_the_sdk() {
 }
 
 #[test]
-fn reflection_only_profile_does_not_fabricate_a_compiler() {
-    let registry = ProfileRegistry::with_builtins();
+fn slavia_resolves_only_its_hive_compiler() {
+    let profile = chronicles_of_slavia();
+    assert_eq!(
+        profile.package_compiler.as_ref().unwrap().id,
+        "slavia-hive-compiler"
+    );
+    assert_eq!(profile.runtime_contract.as_ref().unwrap().id, "slavia-hive");
+    assert!(profile.simulation_adapter.is_none());
     assert!(
-        registry
+        ProfileRegistry::with_builtins()
             .package_compiler("chronicles-of-slavia")
             .expect("Slavia compiler declaration is readable")
-            .is_none()
+            .is_some()
     );
 }
 

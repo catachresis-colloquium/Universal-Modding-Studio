@@ -10,5 +10,6 @@ repository.workspace = true
 description = "Isolated game-profile validation and package compilation for UMS."
 
 [dependencies]
+serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.10"

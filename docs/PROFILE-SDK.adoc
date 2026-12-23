@@ -38,9 +38,10 @@ wires trusted trait implementations.
 The `ums-profile` CLI is hosted by this crate. Its IDApTIK compile command
 resolves the registered descriptor's exact
 `idaptik-package-compiler@1` contract before invoking the non-publishable
-`ums-profiles` implementation. A profile with no `packageCompiler`, including
-the current Slavia profile, yields no compiler; an unknown or unsupported
-declaration is rejected rather than silently downgraded.
+`ums-profiles` implementation. Slavia uses the same dispatch mechanism for
+`slavia-hive-compiler@1`. It compiles only the bee-tree scene against the
+game's `contracts/slavia/v1/manifest.json`. A profile with no `packageCompiler`
+yields no compiler. The SDK rejects unknown or unsupported declarations.
 
 Profile registration rejects malformed API versions, IDs, semantic versions,
 duplicate definitions, empty/duplicate vocabularies and edit fields that

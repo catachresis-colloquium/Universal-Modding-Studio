@@ -399,6 +399,7 @@ fn resolve_package_compiler(
     ) {
         ("idaptik", "idaptik-package-compiler", "1") => Ok(Some(&IDAPTIK_PACKAGE_COMPILER)),
         ("cytoville", "cytoville-package-compiler", "1") => Ok(Some(&CYTOVILLE_PACKAGE_COMPILER)),
+        ("chronicles-of-slavia", "slavia-hive-compiler", "1") => Ok(Some(&SLAVIA_HIVE_COMPILER)),
         _ => Err(ProfileError(format!(
             "profile '{}' declares unsupported package compiler '{}@{}'",
             profile.profile_id, contract.id, contract.version
@@ -443,6 +444,15 @@ impl ProfileCompiler for CytovillePackageCompiler {
     }
 }
 
+struct SlaviaHiveCompiler;
+static SLAVIA_HIVE_COMPILER: SlaviaHiveCompiler = SlaviaHiveCompiler;
+impl ProfileCompiler for SlaviaHiveCompiler {
+    fn compile(&self, source_path: &Path, game_root: &Path) -> Result<Value, ProfileError> {
+        ums_profiles::compile_slavia(source_path, game_root)
+            .map_err(|error| ProfileError(error.to_string()))
+    }
+}
+
 static IDAPTIK_PACKAGE_COMPILER: IdaptikPackageCompiler = IdaptikPackageCompiler;
 
 impl ProfileCompiler for IdaptikPackageCompiler {
@@ -459,6 +469,13 @@ pub trait SimulationAdapter: Send + Sync {
 #[cfg(test)]
 mod tests {
     use super::{idaptik, resolve_package_compiler};
+
+    #[test]
+    fn reflection_only_profile_does_not_fabricate_a_compiler() {
+        let mut profile = idaptik().clone();
+        profile.package_compiler = None;
+        assert!(resolve_package_compiler(&profile).unwrap().is_none());
+    }
 
     #[test]
     fn unsupported_declared_compiler_version_is_rejected() {

@@ -19,7 +19,8 @@
     "systems.bridge-stability",
     "narrative.folklore",
     "narrative.moral-choice",
-    "missions.zone-a"
+    "missions.zone-a",
+    "scenes.bee-tree"
   ],
   "componentTypes": [
     {
@@ -250,8 +251,13 @@
       "level": "tested"
     },
     {
-      "evidence": "profiles/chronicles-of-slavia/README.adoc",
-      "id": "runtime-integration",
+      "evidence": "profiles/slavia/v1/compiler.rs",
+      "id": "hive-package",
+      "level": "tested"
+    },
+    {
+      "evidence": "profiles/slavia/v1/README.adoc",
+      "id": "zone-runtime-integration",
       "level": "aspirational"
     }
   ],
@@ -267,13 +273,20 @@
     }
   ],
   "migrations": [],
-  "packageCompiler": null,
+  "packageCompiler": {
+    "id": "slavia-hive-compiler",
+    "version": "1"
+  },
   "profileId": "chronicles-of-slavia",
-  "runtimeContract": null,
+  "runtimeContract": {
+    "id": "slavia-hive",
+    "version": "1"
+  },
   "simulationAdapter": null,
   "targetGame": {
     "compatibleVersions": [
-      "first-zone-design"
+      "first-zone-design",
+      "slavia-hive/1"
     ],
     "id": "chronicles-of-slavia",
     "name": "Chronicles of Slavia"
@@ -281,6 +294,10 @@
   "tests": [
     {
       "id": "zone-a-profile-fixture",
+      "version": "1"
+    },
+    {
+      "id": "hive-package",
       "version": "1"
     }
   ],
