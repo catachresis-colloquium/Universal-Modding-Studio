@@ -58,11 +58,40 @@ does not imply "the loader can load it". The test
 this; it passes while the gap exists and must be inverted when a check is
 added.
 
+== Status, package compilers
+
+Tests: `crates/ums-profiles/tests/packaging_contract.rs`. Run on 2026-12-25
+with `cargo test -p ums-profiles --test packaging_contract`: 11 passed. The
+game root is a small synthetic one in a temporary directory, so these show
+the compilers' own behaviour only.
+
+[cols="1,3,1"]
+|===
+| Clause | What the tests show | Result
+
+| C2 | `compile_idaptik` and `compile_cytoville`: two compiles of one source
+give identical bytes; `parse(serialise(p)) == p` with identical bytes. | holds on the cases tested
+| C3 | Seven broken IDApTIK sources and four broken Cytoville sources each
+return `Err` with the expected reason text. | holds on the cases tested
+| Nothing dropped | Every field of `package` (IDApTIK) and all of `content`
+(Cytoville) appears unchanged in the output. | holds, with the three gaps below
+|===
+
+Shortfalls, each kept as a passing `fault_` test:
+
+. Both compilers drop any top-level source field they do not read, with no
+  error or warning.
+. `compile_idaptik` overwrites a `package` field named `scenario`, `format`,
+  `contract` or `compatibility` with its own value, with no error.
+. `compile_idaptik` says "package needs a security and non-security actor"
+  but only checks that there are two actors.
+. `compile_cytoville` reports "required content collection is missing"
+  without naming the collection.
+
 == Not covered
 
-* `compile_idaptik` and `compile_cytoville`: no test was added here. They need
-  a game checkout for the contract files. Clauses C2 and C3 for them are not
-  tested by this change.
 * C1 for compiled packages is covered only by `just roundtrip-idaptik`, not
-  re-run on 2026-12-25.
+  re-run on 2026-12-25. Nothing here shows a real game loads a package.
+* The `generate` path of `compile_idaptik` is tested only for its refusal
+  below contract 1.1.0.
 * No model in a proof language was written.
