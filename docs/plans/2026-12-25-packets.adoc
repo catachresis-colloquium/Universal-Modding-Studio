@@ -57,9 +57,8 @@ function to hold it. Packet P1 states it over the functions that exist.
      (this is the only "pack then unpack" the code has).
 .. Migration: `migrate_manifest_v1` output passes `check_manifest`.
 .. Loads: stays with `just roundtrip-idaptik` (needs the game checkout).
-- Files: new `crates/ums-dlc/tests/packaging_contract.rs`, new
-  `crates/ums-profiles/tests/packaging_contract.rs`, new
-  `docs/PACKAGING-CONTRACT.adoc`.
+- Files: `crates/ums-dlc/tests/packaging_contract.rs` and `docs/PACKAGING-CONTRACT.adoc` (both written 2026-12-25, DLC manifest half, 4 tests pass); still to write: new
+  `crates/ums-profiles/tests/packaging_contract.rs`.
 - Command: `cargo test -p ums-dlc --test packaging_contract` and
   `cargo test -p ums-profiles --test packaging_contract`.
 - Done when: both pass, or a failing case is kept as a named test with the

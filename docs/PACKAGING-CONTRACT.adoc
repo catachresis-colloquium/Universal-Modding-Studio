@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// SPDX-FileCopyrightText: 2025-2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+
+= Validation and packaging contract
+
+Written 2026-12-25 against the source, not against the documents.
+
+== What exists
+
+UMS has no archive format and no `pack` or `unpack` function. The contract is
+therefore stated over the functions that exist:
+
+* `ums_dlc::check_manifest` and `classify_and_check`: validation of files
+  under `dlc/`.
+* `ums_dlc::migrate_manifest_v1`: the only manifest-to-manifest transform.
+* `ProfileCompiler::compile` (`compile_idaptik`, `compile_cytoville`): turns a
+  source into one JSON package.
+* The game's own loader, reached through `just roundtrip-idaptik`.
+
+== Clauses
+
+C1 (loads):: a package that validates can be loaded.
+C2 (stable):: serialising a valid package and parsing it back gives an equal
+value; repeating a transform changes nothing.
+C3 (refusal):: an invalid input is never turned into a package.
+C4 (closure):: the output of a transform validates.
+
+== Status, DLC manifests
+
+Tests: `crates/ums-dlc/tests/packaging_contract.rs`. Run on 2026-12-25 with
+`cargo test -p ums-dlc --test packaging_contract`: 4 passed.
+
+[cols="1,3,1"]
+|===
+| Clause | What the test shows | Result
+
+| C2 | For the five legacy kinds, `migrate(migrate(m)) == migrate(m)`, and
+`parse(serialise(m)) == m` with identical bytes on a second serialise. | holds on the cases tested
+| C3 | Six ways of breaking a manifest each make `check_manifest` report an
+error and `migrate_manifest_v1` return `Err`. | holds on the cases tested
+| C4 | For the five legacy kinds the migrated manifest has no errors. | holds on the cases tested
+| C1 | `check_manifest` accepts a manifest whose `payload.path` names no
+file. | *fails*
+|===
+
+These are tests over chosen cases, not proofs. C3 and C4 for migration also
+follow from reading the code: `migrate_manifest_v1` calls `check_manifest`
+first and returns `Err` on any error, and it only sets `kind` to a listed
+kind, `manifest-version` to 2 and missing `provides`/`patches` to empty
+arrays. That argument is by inspection and is not machine-checked.
+
+== The C1 gap
+
+`check_manifest` reads only the manifest's own text. It does not check that
+`payload.path` or the `wasm-modules` entries exist. So "the validator says ok"
+does not imply "the loader can load it". The test
+`fault_c1_manifest_validates_although_its_payload_file_is_absent` records
+this; it passes while the gap exists and must be inverted when a check is
+added.
+
+== Not covered
+
+* `compile_idaptik` and `compile_cytoville`: no test was added here. They need
+  a game checkout for the contract files. Clauses C2 and C3 for them are not
+  tested by this change.
+* C1 for compiled packages is covered only by `just roundtrip-idaptik`, not
+  re-run on 2026-12-25.
+* No model in a proof language was written.
