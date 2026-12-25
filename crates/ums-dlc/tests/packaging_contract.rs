@@ -88,7 +88,10 @@ fn c3_an_invalid_manifest_is_never_migrated() {
         let mut bad = v1();
         breaker(&mut bad);
         assert!(!errors(&bad).is_empty(), "{what} must be invalid");
-        assert!(migrate_manifest_v1(&bad).is_err(), "{what} must not migrate");
+        assert!(
+            migrate_manifest_v1(&bad).is_err(),
+            "{what} must not migrate"
+        );
     }
     assert!(migrate_manifest_v1(&json!([])).is_err());
 }
