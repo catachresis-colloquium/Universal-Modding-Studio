@@ -138,15 +138,15 @@ impl Portal {
             1 => {}
             _ => return Err(PortalError::MultipleActiveLenses),
         }
-        if let Some(id) = &self.inspector.selected_id {
-            if self.canvas.room(id).is_none() {
-                return Err(PortalError::SelectedRoomMissing { id: id.clone() });
-            }
+        if let Some(id) = &self.inspector.selected_id
+            && self.canvas.room(id).is_none()
+        {
+            return Err(PortalError::SelectedRoomMissing { id: id.clone() });
         }
-        if let Some(tab) = &self.dock.active_tab {
-            if !self.dock.tabs.iter().any(|t| t == tab) {
-                return Err(PortalError::ActiveDockTabMissing { tab: tab.clone() });
-            }
+        if let Some(tab) = &self.dock.active_tab
+            && !self.dock.tabs.iter().any(|t| t == tab)
+        {
+            return Err(PortalError::ActiveDockTabMissing { tab: tab.clone() });
         }
         Ok(())
     }
@@ -176,9 +176,15 @@ impl Portal {
             }],
             canvas: Building {
                 floors: vec![
-                    Floor { rooms: vec![room("top", "Top floor")] },
-                    Floor { rooms: vec![room("mid", "Middle floor")] },
-                    Floor { rooms: vec![room("ground", "Ground floor")] },
+                    Floor {
+                        rooms: vec![room("top", "Top floor")],
+                    },
+                    Floor {
+                        rooms: vec![room("mid", "Middle floor")],
+                    },
+                    Floor {
+                        rooms: vec![room("ground", "Ground floor")],
+                    },
                 ],
             },
             inspector: Inspector {
@@ -223,7 +229,10 @@ mod tests {
     #[test]
     fn two_active_lenses_refused() {
         let mut p = Portal::reference();
-        p.lenses.push(Lens { name: "Systems".into(), active: true });
+        p.lenses.push(Lens {
+            name: "Systems".into(),
+            active: true,
+        });
         assert_eq!(p.validate(), Err(PortalError::MultipleActiveLenses));
     }
 }
