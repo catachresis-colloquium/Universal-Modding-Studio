@@ -16,6 +16,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use ums_profiles::{compile_cytoville, compile_idaptik};
 
+/// A case name, an edit that breaks a valid source, and part of the reason expected.
+type RefusalCase = (&'static str, fn(&mut Value), &'static str);
+
 fn game_root(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("ums-pc-{}-{name}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
@@ -91,7 +94,7 @@ fn cytoville_keeps_all_content_including_collections_the_contract_does_not_name(
 
 #[test]
 fn cytoville_refuses_invalid_sources_with_a_reason() {
-    let cases: [(&str, fn(&mut Value), &str); 4] = [
+    let cases: [RefusalCase; 4] = [
         ("id", |s| s["profile"]["id"] = json!("other"), "mismatch"),
         (
             "version",
@@ -214,7 +217,7 @@ fn idaptik_keeps_every_package_field_and_carries_the_scenario_unchanged() {
 
 #[test]
 fn idaptik_refuses_invalid_sources_with_a_reason() {
-    let cases: [(&str, fn(&mut Value), &str); 6] = [
+    let cases: [RefusalCase; 6] = [
         (
             "cid",
             |s| s["contract"]["id"] = json!("x"),
