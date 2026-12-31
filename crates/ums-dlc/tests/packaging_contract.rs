@@ -16,6 +16,9 @@ use std::path::{Path, PathBuf};
 use serde_json::{Value, json};
 use ums_dlc::{check_manifest, migrate_manifest_v1};
 
+/// A name for a fault, and the edit that puts it into a valid manifest.
+type Breaker = (&'static str, fn(&mut Value));
+
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
@@ -74,7 +77,7 @@ fn c2_migration_is_idempotent_and_survives_serialise_then_parse() {
 
 #[test]
 fn c3_an_invalid_manifest_is_never_migrated() {
-    let breakers: [(&str, fn(&mut Value)); 6] = [
+    let breakers: [Breaker; 6] = [
         ("bad id", |m| m["id"] = json!("Not Kebab")),
         ("bad version", |m| m["version"] = json!("one")),
         ("unknown kind", |m| m["kind"] = json!("mystery")),
